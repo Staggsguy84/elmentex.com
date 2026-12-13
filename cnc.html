@@ -30,7 +30,9 @@
     <section style="text-align: center;">
       <div class="gallery-grid">
         <div class="gallery-item">
-          <img src="images/WembyCNCImage.jpeg" alt="Custom Engraved Sports Moments">
+          <a href="images/your-photo.jpg" class="glightbox" data-gallery="cnc">
+            <img src="images/WembyCNCImage.jpeg" alt="Custom Engraved Sports Moments">
+          </a>
           <p>Custom Engraved Sports Moments</p>
         </div>
       </div>
@@ -42,5 +44,10 @@
     <p>ElmenTex Creations · San Antonio / Elmendorf, Texas</p>
     <p><a href="mailto:elmentexcreations@gmail.com">elmentexcreations@gmail.com</a></p>
   </footer>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script>
+  const lightbox = GLightbox({ selector: '.glightbox' });
+</script>
 </body>
 </html>
