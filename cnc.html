@@ -6,6 +6,60 @@
   <title>CNC Work | ElmenTex Creations</title>
   <link rel="stylesheet" href="css/styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+  <style>
+    /* Simple lightbox styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: #fff;
+      font-size: 36px;
+      font-weight: bold;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+    .lightbox-close:hover {
+      color: #d4a84b;
+    }
+    .lightbox-caption {
+      color: #f5e6c8;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 1.1rem;
+    }
+    .gallery-item a {
+      display: block;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -30,11 +84,12 @@
     <section style="text-align: center;">
       <div class="gallery-grid">
         <div class="gallery-item">
-          <a href="images/your-photo.jpg" class="glightbox" data-gallery="cnc" data-type="image">
+          <a href="#" class="lightbox-trigger" data-src="images/WembyCNCImage.jpeg" data-caption="Custom Engraved Sports Moments">
             <img src="images/WembyCNCImage.jpeg" alt="Custom Engraved Sports Moments">
           </a>
           <p>Custom Engraved Sports Moments</p>
         </div>
+        <!-- Copy the .gallery-item block above to add more photos -->
       </div>
       <p style="margin-top: 2rem;"><a href="gallery.html" class="btn">← Back to Gallery</a></p>
     </section>
@@ -44,12 +99,38 @@
     <p>ElmenTex Creations · San Antonio / Elmendorf, Texas</p>
     <p><a href="mailto:elmentexcreations@gmail.com">elmentexcreations@gmail.com</a></p>
   </footer>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
-<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    GLightbox({ selector: '.glightbox' });
-  });
-</script>
+
+  <!-- Lightbox overlay -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.lightbox-trigger').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        lightboxImg.src = this.dataset.src;
+        lightboxCaption.textContent = this.dataset.caption || '';
+        lightbox.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('active');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('active');
+    });
+  </script>
 </body>
 </html>
