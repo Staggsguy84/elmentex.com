@@ -229,11 +229,11 @@ h2 {
 
 .gallery-item img {
   width: 100%;
-  height: auto;
-  max-height: 400px;
-  object-fit: contain;
+  height: 280px;          /* fixed height so cards stay even */
+  object-fit: cover;      /* fills the box and crops if needed */
+  object-position: top;   /* keeps the important part at the top */
   display: block;
-  background: #f3e8d4; /* optional: fills any empty space with parchment color */
+  background: #f3e8d4;
 }
 
 .gallery-item p {
